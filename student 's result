@@ -1,0 +1,33 @@
+# 1. Ask for input
+name = input("Enter student name: ")
+math = int(input("Enter Maths marks: "))
+sci = int(input("Enter Science marks: "))
+eng = int(input("Enter English marks: "))
+
+# 2. Validate marks
+if any(m < 0 or m > 100 for m in [math, sci, eng]):
+    print("Invalid marks entered")
+    exit()
+
+# 3. Calculate metrics
+total = math + sci + eng
+avg = total / 3
+
+# 4. Determine Pass/Fail
+status = "PASS" if all(m >= 40 for m in [math, sci, eng]) else "FAIL"
+
+# 5. Assign Grade
+grade = ""
+if status == "PASS":
+    if avg >= 75: grade = "A"
+    elif avg >= 60: grade = "B"
+    elif avg >= 40: grade = "C"
+
+# 6. Display results
+print(f"Student Name: {name}")
+print(f"Total Marks: {total}")
+print(f"Percentage: {avg:.2f}")
+print(f"Status: {status}")
+if status == "PASS":
+    print(f"Grade: {grade}")
+    
